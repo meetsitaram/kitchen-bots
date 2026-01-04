@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Bots - Your AI Kitchen Assistant</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="robot-icon">🤖</span>
+                    Kitchen Bots
+                </h1>
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Action Buttons -->
+            <section class="actions-panel">
+                <h2>Welcome to Kitchen Bots</h2>
+                <div class="action-grid">
+                    <!-- Serve Wine -->
+                    <div class="action-card">
+                        <div class="action-icon">🍷</div>
+                        <h3>Serve Wine</h3>
+                        <p>Let the robot pour you a perfect glass of wine</p>
+                        <button class="action-btn primary-btn" data-action="serve-wine">
+                            Pour Wine
+                        </button>
+                    </div>
+
+                    <!-- Cook Meal -->
+                    <div class="action-card">
+                        <div class="action-icon">🍳</div>
+                        <h3>Cook a Meal</h3>
+                        <p>Replay a learned cooking demonstration</p>
+                        <button class="action-btn primary-btn" data-action="cook-meal">
+                            Start Cooking
+                        </button>
+                    </div>
+
+                    <!-- Manual Assist -->
+                    <div class="action-card">
+                        <div class="action-icon">✋</div>
+                        <h3>Manual Assist</h3>
+                        <p>Record a new demonstration for future playback</p>
+                        <button class="action-btn primary-btn" data-action="manual-assist">
+                            Record Demo
+                        </button>
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="action-card">
+                        <div class="action-icon">👁️</div>
+                        <h3>Preview</h3>
+                        <p>Preview a recorded episode before execution</p>
+                        <button class="action-btn secondary-btn" data-action="preview">
+                            Preview Episode
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Abort Button -->
+            <section class="abort-section">
+                <button class="abort-btn" id="emergencyStop" disabled>
+                    Abort
+                </button>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for action confirmation/input -->
+    <div class="modal" id="actionModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Action</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content based on action -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary-btn" id="modalCancel">Cancel</button>
+                <button class="btn primary-btn" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/services/api.js"></script>
+    <script src="src/services/websocket.js"></script>
+    <script src="src/components/actionHandler.js"></script>
+    <script src="src/components/statusDisplay.js"></script>
+    <script src="src/components/logDisplay.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>
+
